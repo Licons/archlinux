@@ -69,6 +69,7 @@ ar x google-chrome-stable_current_amd64.deb
 tar -xf data.tar.xz
 
 sudo cp -r opt/google /opt/
+mkdir -p ~/.local/share/applications/
 cp usr/share/applications/google-chrome.desktop ~/.local/share/applications/
 sudo ln -sf /opt/google/chrome/google-chrome /usr/bin/google-chrome-stable
 cd "$SCRIPT_DIR"
