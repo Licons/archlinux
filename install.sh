@@ -27,9 +27,7 @@ echo "##################################################"
 echo
 echo
 
-if ! grep -q "en_US.UTF-8 UTF-8" /etc/locale.gen; then
-    echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
-fi
+echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
 locale-gen
 echo "LANG=en_US.UTF-8" > /etc/locale.conf
 
@@ -42,9 +40,7 @@ echo
 echo
 
 echo "$HOST_NAME" > /etc/hostname
-if ! grep -q "127.0.0.1 $HOST_NAME" /etc/hosts; then
-    echo "127.0.0.1 $HOST_NAME" >> /etc/hosts
-fi
+echo "127.0.0.1 $HOST_NAME" > /etc/hosts
 
 echo
 echo
