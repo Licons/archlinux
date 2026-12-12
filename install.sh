@@ -3,6 +3,8 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+pacman -Syu --noconfirm --needed fish wget
+
 read -p "Your hostname: " HOST_NAME
 read -p "Your username: " USER_NAME
 read -p "Timeout for GRUB: " TIMEOUT_GRUB
@@ -132,7 +134,8 @@ sed -i \
     -e "s|^#GRUB_DISABLE_OS_PROBER=.*|GRUB_DISABLE_OS_PROBER=false|" \
     /etc/default/grub
 
-cp -fv $SCRIPT_DIR/pictures/background.jpg /usr/share/grub/themes/tela/background.jpg
+wget -P /tmp https://raw.githubusercontent.com/Licons/archlinux/main/pictures/background.jpg
+cp -fv /tmp/background.jpg /usr/share/grub/themes/tela/background.jpg
 chmod -x /etc/grub.d/30_uefi-firmware
 chmod -x /etc/grub.d/31_efi_bootnext
 grub-mkconfig -o /boot/grub/grub.cfg
@@ -140,9 +143,6 @@ grub-mkconfig -o /boot/grub/grub.cfg
 systemctl enable NetworkManager
 systemctl enable systemd-timesyncd
 systemctl enable fstrim.timer
-
-pacman -Syu --noconfirm
-pacman -S --noconfirm --needed fish
 
 echo
 echo "### Install ArchLinux completed!"

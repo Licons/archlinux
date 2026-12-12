@@ -1,0 +1,22 @@
+# ~/.config/noctalia/config.toml
+# Noctalia merge mọi *.toml trong thư mục này với built-in defaults.
+# Chỉnh bằng GUI sẽ ghi vào ~/.local/state/noctalia/settings.toml và file đó luôn thắng file này.
+# Kiểm tra: noctalia config validate
+
+[theme]
+mode = "dark"
+
+[shell]
+# Gõ trong overview của niri sẽ mở launcher; chọn app thì đóng overview.
+niri_overview_type_to_launch_enabled = true
+niri_overview_close_on_launch_enabled = true
+
+[bar.default]
+position = "top"
+
+# Bật/tắt hành vi idle tại đây hoặc trong Settings -> Idle.
+# Mặc định Noctalia tạo sẵn Lock / Screen off / Suspend nhưng đều tắt.
+# [idle.behavior.lock]
+# timeout = 600
+# action = "lock"
+# enabled = true

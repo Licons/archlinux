@@ -1,0 +1,1 @@
+../scripts/shared/nemo-open-terminal.sh

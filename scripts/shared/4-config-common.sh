@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# Shared helpers for */4-config.sh. Source this, don't execute.
+
+config_require_user() {
+  [[ $EUID -eq 0 ]] && { echo "Run as normal user, not root."; exit 1; }
+}
+
+config_prompt_git() {
+  read -p "Your git name: " GIT_NAME
+  read -p "Your git email: " GIT_EMAIL
+}
+
+config_install_zrok() {
+  local script_dir="$1"
+  sudo tar -xzf "$script_dir/../files/zrok_1.1.4_linux_amd64.tar.gz" -C /usr/local/bin zrok
+  sudo chmod +x /usr/local/bin/zrok
+}
+
+config_setup_git() {
+  echo
+  echo
+  echo "##################################################"
+  echo "###             CONFIGURE GIT                  ###"
+  echo "##################################################"
+  echo
+  echo
+
+  cat <<EOF > ~/.gitconfig
+[user]
+    name = $GIT_NAME
+    email = $GIT_EMAIL
+[credential]
+    helper = store
+[core]
+    autocrlf = input
+[filter "lfs"]
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+    clean = git-lfs clean -- %f
+EOF
+
+  # Không ghi đè: file có thể đã chứa token thật.
+  [[ -e ~/.git-credentials ]] || cat <<EOF > ~/.git-credentials
+https://Loyalstar:@dev.azure.com
+https://licons:@github.com
+EOF
+}
+
+config_dns() {
+  sudo nmcli connection modify "Wired connection 1" \
+    ipv4.ignore-auto-dns yes \
+    ipv4.dns "1.1.1.1 1.0.0.1" \
+    || echo "==> Skip DNS: no 'Wired connection 1' (wifi-only?)"  # set -e: không để mất bước theme/chsh/GPU/reboot phía sau
+}
+
+config_theme_and_shell() {
+  local script_dir="$1"
+  local icons_path="$HOME/.icons"
+  local themes_path="$HOME/.themes"
+  local kvantum_path="/usr/share/Kvantum"
+
+  mkdir -p "$icons_path"
+  tar -xvf "$script_dir/../files/Layan-white-cursors.tar.xz" -C "$icons_path"
+
+  mkdir -p "$themes_path"
+  tar -xvf "$script_dir/../files/Layan-Dark.tar.xz" -C "$themes_path"
+
+  sudo mkdir -p "$kvantum_path"
+  sudo tar -xvf "$script_dir/../files/Layan-Kvantum.tar.xz" -C "$kvantum_path"
+
+  chsh -s /usr/bin/fish "$USER"
+}
+
+config_copy_icon() {
+  local script_dir="$1"
+  mkdir -p ~/Pictures/Icons
+  # Logo launcher mặc định trỏ tới ~/Pictures/Icons/duck.png (đổi trong settings).
+  if [[ -f "$script_dir/../pictures/duck.png" ]]; then
+    cp -f "$script_dir/../pictures/duck.png" ~/Pictures/Icons/
+  fi
+}
+
+config_gpu_tpm_reboot() {
+  local script_dir="$1"
+  read -p "GPU (n/nvidia | on/old-nvidia | i/intel | a/amd | v|virtualbox | o/others): " GPU
+
+  case $GPU in
+      n|nvidia)
+          # nvidia-dkms đã bị bỏ khỏi repo; bản open chỉ hỗ trợ Turing (GTX 16xx/RTX 20) trở lên.
+          sudo pacman -S --noconfirm --needed \
+              nvidia-open-dkms nvidia-settings \
+              nvidia-utils opencl-nvidia \
+              lib32-nvidia-utils lib32-opencl-nvidia
+          ;;
+      on|old-nvidia)
+          echo
+          echo
+          echo "##################################################"
+          echo "###                SETUP YAY                   ###"
+          echo "##################################################"
+          echo
+          echo
+
+          rm -rf /tmp/yay
+          git clone https://aur.archlinux.org/yay /tmp/yay
+          (cd /tmp/yay && makepkg -si --noconfirm)
+
+          echo
+          echo
+          echo "##################################################"
+          echo "###              INSTALL NVIDIA                ###"
+          echo "##################################################"
+          echo
+          echo
+
+          yay -S --noconfirm \
+              nvidia-580xx-dkms nvidia-580xx-settings \
+              nvidia-580xx-utils opencl-nvidia-580xx \
+              lib32-nvidia-580xx-utils lib32-opencl-nvidia-580xx
+          ;;
+      i|intel)
+          # Compositor Wayland: xf86-video-* là driver X11, không dùng tới.
+          sudo pacman -S --noconfirm --needed mesa vulkan-intel
+          ;;
+      a|amd)
+          sudo pacman -S --noconfirm --needed mesa vulkan-radeon
+          ;;
+      v|virtualbox)
+          sudo pacman -S --noconfirm --needed virtualbox-guest-utils
+          sudo systemctl enable vboxservice.service
+          ;;
+      *)
+          echo "Nothing for you."
+          ;;
+  esac
+
+  echo
+  echo
+  echo "##################################################"
+  echo "###          LUKS: TPM AUTO-UNLOCK             ###"
+  echo "##################################################"
+  echo
+  echo
+
+  # Tự bỏ qua nếu / không nằm trên LUKS hoặc máy không có TPM 2.0.
+  # Không để lỗi TPM chặn bước reboot: passphrase LUKS vẫn mở khoá được.
+  if [[ -f "$script_dir/../scripts/luks-tpm.sh" ]]; then
+      bash "$script_dir/../scripts/luks-tpm.sh" \
+          || echo "==> Gắn TPM chưa xong; vẫn reboot bình thường (dùng passphrase LUKS)."
+  else
+      echo "Không thấy scripts/luks-tpm.sh; bỏ qua TPM."
+  fi
+
+  reboot
+}

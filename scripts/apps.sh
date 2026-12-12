@@ -26,15 +26,15 @@ sudo tar -xzf ~/Downloads/dotnet-sdk-$net9-linux-x64.tar.gz -C /usr/share/dotnet
 sudo tar -xzf ~/Downloads/dotnet-sdk-$net10-linux-x64.tar.gz -C /usr/share/dotnet/
 sudo ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet
 
+rm ~/Downloads/dotnet-sdk-{$net8,$net9,$net10}-linux-x64.tar.gz
+cd $SCRIPT_DIR
+
 dotnet --info
 dotnet dev-certs https --trust || true
 
 dotnet tool install -g dotnet-ef
 dotnet tool install -g dotnet-sonarscanner
 dotnet tool install -g microsoft.sqlpackage
-
-rm ~/Downloads/dotnet-sdk-{$net8,$net9,$net10}-linux-x64.tar.gz
-cd $SCRIPT_DIR
 
 echo
 echo
@@ -56,34 +56,13 @@ sudo npm install -g yarn@1.22.22
 echo
 echo
 echo "##################################################"
-echo "###                   CHROME                   ###"
-echo "##################################################"
-echo
-echo
-
-# Giải nén trong thư mục tạm: không đụng file của anh trong ~/Downloads.
-CHROME_TMP="$(mktemp -d)"
-cd "$CHROME_TMP"
-wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-ar x google-chrome-stable_current_amd64.deb
-tar -xf data.tar.xz
-
-sudo cp -r opt/google /opt/
-mkdir -p ~/.local/share/applications/
-cp usr/share/applications/google-chrome.desktop ~/.local/share/applications/
-sudo ln -sf /opt/google/chrome/google-chrome /usr/bin/google-chrome-stable
-cd "$SCRIPT_DIR"
-rm -rf "$CHROME_TMP"
-
-echo
-echo
-echo "##################################################"
 echo "###                 MS TEAMS                   ###"
 echo "##################################################"
 echo
 echo
 
 # Gói flatpak của Arch đã có sẵn remote flathub (system).
+flatpak install -y flathub com.google.Chrome
 flatpak install -y flathub com.github.IsmaelMartinez.teams_for_linux
 flatpak override --user --own-name=org.freedesktop.StatusNotifierItem-2-1 com.github.IsmaelMartinez.teams_for_linux
 
@@ -95,13 +74,16 @@ echo "##################################################"
 echo
 echo
 
-curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+
+#~ curl -fsSL https://claude.ai/install.sh | bash
 #~ claude mcp add chrome-devtools npx chrome-devtools-mcp@latest
 
 curl -LsSf https://astral.sh/uv/install.sh | sh
 uv tool install graphifyy
 graphify install
+
+curl -fsSL https://opencode.ai/v2/install | bash
 
 echo
 echo "### INSTALLED APPS ###"

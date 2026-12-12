@@ -1,0 +1,267 @@
+# Umbriel config cho máy này (umbriel-noc).
+# Đổi sẽ được reload live. Kiểm tra: umbriel config validate
+# Tham khảo: https://docs.noctalia.dev/umbriel/  và examples/config.toml của Umbriel.
+
+[general]
+# Khởi động Noctalia shell khi compositor chạy.
+autostart = ["noctalia"]
+
+# ==============================================================================
+# Outputs (máy này). Máy khác không có cổng này thì Umbriel bỏ qua.
+# Xem tên/mode thật: `umbriel outputs`
+# ==============================================================================
+[output.DP-1]
+mode = "1920x1080@60"
+position = [0, 0]
+scale = 1
+
+[output.HDMI-A-3]
+mode = "1920x1080@100"
+position = [1920, 0]
+scale = 1
+
+# ==============================================================================
+# Layout
+# ==============================================================================
+[layout]
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# ==============================================================================
+# Input
+# ==============================================================================
+[input.keyboard]
+numlock_toggle = true
+
+# ==============================================================================
+# Appearance / Overview
+# ==============================================================================
+[appearance.blur]
+radius = 3
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+# ==============================================================================
+# Keybinds (map từ niri/DMS của máy này sang Umbriel + Noctalia)
+# Bảng này thay thế toàn bộ bind mặc định => liệt kê đủ các bind cần dùng.
+# Cú pháp/action: https://docs.noctalia.dev/umbriel/keybinds/
+# ==============================================================================
+[keybinds]
+
+# --- Ứng dụng / session ---
+"Mod+T" = { action = "spawn foot", repeat = false }
+"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+E" = { action = "spawn nemo", repeat = false }
+
+# --- Noctalia (IPC) ---
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Ctrl+N" = { action = "spawn noctalia msg panel-toggle notifications", repeat = false }
+"Mod+Y" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+
+# --- Overview / hệ thống ---
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
+"Mod+Escape" = { action = "session-quit", repeat = false }
+"Mod+Shift+E" = { action = "session-quit skip-confirmation", repeat = false }
+"Ctrl+Alt+Delete" = { action = "session-quit skip-confirmation", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# --- Media / âm lượng / độ sáng (Noctalia OSD) ---
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# --- Cửa sổ ---
+"Mod+Q" = { action = "window-close", repeat = false }
+"Alt+F4" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# --- Focus ---
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# --- Di chuyển cửa sổ/cột ---
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+
+# --- Đầu/cuối cột ---
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# --- Focus monitor ---
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+
+# --- Chuyển cột sang monitor ---
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# --- Workspace ---
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+# --- Chuột / wheel ---
+"Mod+WheelScrollDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelScrollUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelScrollDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelScrollUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelScrollRight" = "window-focus-right"
+"Mod+WheelScrollLeft" = "window-focus-left"
+"Mod+Ctrl+WheelScrollRight" = "column-move-right"
+"Mod+Ctrl+WheelScrollLeft" = "column-move-left"
+"Mod+Shift+WheelScrollDown" = "window-focus-right"
+"Mod+Shift+WheelScrollUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelScrollDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelScrollUp" = "column-move-left"
+
+# --- Workspace số (theo index trên output hiện tại) ---
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# --- Quản lý cột / kích thước ---
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Period" = "window-consume-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Ctrl+R" = "window-set-primary-extent 0.5"
+"Mod+Ctrl+F" = "window-toggle-maximize-to-edges"
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# --- Chụp màn hình (grim + slurp) ---
+"Print" = { action = 'spawn mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" ~/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png', repeat = false }
+"Ctrl+Print" = { action = "spawn mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png", repeat = false }
+"Alt+Print" = { action = 'spawn mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | wl-copy', repeat = false }
+
+# ==============================================================================
+# Window rules
+# ==============================================================================
+# Blur cửa sổ.
+[[window_rule]]
+blur = true
+
+# App GNOME/GTK không tự vẽ nền viền.
+[[window_rule]]
+match.app_id = "^org[.]gnome[.].*$"
+corner_radius = 12
+
+# Popup nổi nhỏ.
+[[window_rule]]
+match.app_id = "^(pavucontrol|nm-connection-editor|blueman-manager)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(org[.]gnome[.]Calculator|gnome-calculator|galculator|org[.]gnome[.]Nautilus|xdg-desktop-portal.*)$"
+default_floating = true
+
+# Picture-in-Picture: nổi, không ăn focus.
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_focused = false
+focus_on_activate = false
+
+# Thông báo Steam.
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop$"
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
+
+# Firefox/Chrome mở rộng tối đa (trừ PiP đã match ở trên).
+[[window_rule]]
+match.app_id = "^(firefox_firefox|firefox|google-chrome)$"
+default_maximize = true
+
+# ==============================================================================
+# Layer rules (Noctalia blur)
+# ==============================================================================
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false

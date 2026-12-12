@@ -99,12 +99,38 @@ gtk-cursor-theme-size=24
 gtk-application-prefer-dark-theme=1
 EOF
 
+# Font mặc định của phiên niri: niri (hotkey overlay, màn chụp) và app gọi sans-serif/monospace đi qua
+# fontconfig ⇒ đặt Adwaita Sans/Mono lên đầu, không thì fontconfig chọn Noto Sans / DejaVu Sans Mono.
+mkdir -p "$HOME/.config/fontconfig"
+cat > "$HOME/.config/fontconfig/fonts.conf" <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <alias binding="strong">
+    <family>sans-serif</family>
+    <prefer><family>Adwaita Sans</family></prefer>
+  </alias>
+  <alias binding="strong">
+    <family>sans</family>
+    <prefer><family>Adwaita Sans</family></prefer>
+  </alias>
+  <alias binding="strong">
+    <family>monospace</family>
+    <prefer><family>Adwaita Mono</family></prefer>
+  </alias>
+</fontconfig>
+EOF
+fc-cache -f >/dev/null
+
 # xdg-desktop-portal-gnome exposes GNOME UI settings to Flatpak.
 if command -v dconf >/dev/null 2>&1; then
     dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'" || true
 fi
 
-gsettings set org.cinnamon.desktop.default-applications.terminal exec 'foot'
+# «Open in Terminal» của Nemo: foot luôn chạy tmux session main ⇒ không mở cửa sổ foot mới mà mở tab tmux
+# mới ở thư mục đang xem (nemo-open-terminal.sh); chưa có session thì mới mở foot.
+install -Dm755 "$SCRIPT_DIR/nemo-open-terminal.sh" "$HOME/.local/bin/nemo-open-terminal"
+gsettings set org.cinnamon.desktop.default-applications.terminal exec "$HOME/.local/bin/nemo-open-terminal"
 
 mkdir -p  $HOME/.config/foot
 tee $HOME/.config/foot/foot.ini>/dev/null <<'EOF'
@@ -118,6 +144,7 @@ shell=tmux new-session -A -s main
 EOF
 
 cp -fv "$SCRIPT_DIR/.tmux.conf" "$HOME"
+mkdir -p "$HOME/.config/fastfetch" && cp -fv "$SCRIPT_DIR/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 
 echo "==> [DESKTOP] Done"
 echo "Log out/reboot, then log in to Niri via greetd (DMS greeter)."
