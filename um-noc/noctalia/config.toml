@@ -1,0 +1,87 @@
+# ~/.config/noctalia/config.toml
+# Noctalia merge mọi *.toml trong thư mục này với built-in defaults.
+# Chỉnh bằng GUI sẽ ghi vào ~/.local/state/noctalia/settings.toml và file đó luôn thắng file này.
+# Kiểm tra: noctalia config validate
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "Layan-Purple"
+shell_mode = "dark"
+
+[shell]
+# Gõ trong overview của niri sẽ mở launcher; chọn app thì đóng overview.
+niri_overview_type_to_launch_enabled = true
+niri_overview_close_on_launch_enabled = true
+polkit_agent = true
+
+[shell.greeter_sync]
+auto_sync = true
+
+[bar.default]
+position = "top"
+
+# Bật/tắt hành vi idle tại đây hoặc trong Settings -> Idle.
+# Mặc định Noctalia tạo sẵn Lock / Screen off / Suspend nhưng đều tắt.
+# [idle.behavior.lock]
+# timeout = 600
+# action = "lock"
+# enabled = true
+
+# Hiện hint phím tắt trong menu session: L lock, S sign out, R reboot, P shutdown.
+[shell.session]
+show_shortcuts = true
+
+[[shell.session.actions]]
+action = "lock"
+shortcut = "l"
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "s"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+enabled = false
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "r"
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "p"
+
+# Ẩn khối nút session/power trên màn hình lock (tránh "power menu" sau khi lock).
+[lockscreen_widgets]
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = false
+        show_unlock_hint = true
+        show_weather = true
+
+[shell.panel]
+border_color = "primary"

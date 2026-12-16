@@ -1,0 +1,361 @@
+# Snapshot ~/.local/state/noctalia/settings.toml (settings do GUI) trên máy này.
+# 4-config.sh copy *.toml trong um-noc/noctalia/ vào ~/.config/noctalia/.
+config_version = 20
+
+[bar.default]
+background_opacity = 0.4999999888241291
+center = [
+    "group:g2",
+]
+end = [
+    "summary_2",
+    "tray",
+    "group:g1",
+    "workspaces",
+]
+start = [
+    "clock",
+    "summary_3",
+]
+
+[[bar.default.capsule_group]]
+accordion = true
+accordion_direction = "start"
+border = "secondary"
+border_width = 1.0
+enabled = true
+fill = "on_surface"
+id = "g1"
+members = [
+    "session",
+    "monitor",
+    "network",
+    "brightness",
+    "battery",
+    "volume",
+    "notifications",
+]
+opacity = 0.0
+padding = 8.0
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border = "secondary"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g2"
+members = [
+    "launcher",
+    "taskbar",
+]
+opacity = 0.0
+padding = 6.0
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+[desktop_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[desktop_widgets.widget]
+
+[dock]
+active_monitor_only = true
+background_opacity = 0.0
+concave_edge_corners = false
+cross_axis_padding = 4
+enabled = true
+icon_shadow = true
+icon_size = 32
+item_spacing = 4
+layer = "overlay"
+main_axis_padding = 4
+margin_edge = 8
+reserve_space = false
+smart_auto_hide = true
+
+[idle]
+behavior_order = [
+    "lock",
+    "screen-off",
+]
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 660.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blurred_desktop = false
+lock_before_suspend = false
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@HDMI-A-3",
+]
+
+[lockscreen_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 960.0
+cy = 898.0
+output = "HDMI-A-1"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = false
+show_unlock_hint = true
+show_weather = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 960.0
+cy = 898.0
+output = "DP-1"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-3"]
+box_height = 196.0
+box_width = 810.0
+cx = 960.0
+cy = 898.0
+output = "HDMI-A-3"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-3".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
+[nightlight]
+enabled = true
+force = true
+
+[osd]
+position = "bottom_right"
+
+[plugins]
+enabled = [
+    "tmelik/system-monitor",
+    "muhammadessam/umbriel-monitor-control",
+]
+
+[shell]
+avatar_path = "~/Pictures/Logo/IMG_2023_05_13_23_43_24.jpg"
+font_family = "Adwaita Sans"
+panel_anchor_bar = "default"
+polkit_agent = true
+time_format = "{:%H:%M:%S}"
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.launcher]
+app_grid = true
+
+[shell.panel]
+border_color = "primary"
+transparency_mode = "glass"
+
+[shell.session]
+show_shortcuts = true
+actions = [
+    { action = "lock", shortcut = "l" },
+    { action = "logout", shortcut = "s" },
+    { action = "lock_and_suspend", enabled = false },
+    { action = "reboot", shortcut = "r" },
+    { action = "shutdown", shortcut = "p" },
+]
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Noctalia legacy"
+custom_palette = "Layan-Purple"
+mode = "dark"
+shell_mode = "dark"
+source = "custom"
+
+[wallpaper]
+directory = "~/Pictures/Landscapes"
+per_monitor_directories = true
+
+[wallpaper.automation]
+enabled = true
+recursive = true
+
+[wallpaper.default]
+path = "~/Pictures/Landscapes/283@5@p.jpg"
+
+[wallpaper.last]
+path = "~/Pictures/Landscapes/7304589.jpg"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "~/Pictures/Landscapes/road-summer-sea-thumb.jpg"
+
+[wallpaper.monitors.DP-1]
+path = "~/Pictures/Landscapes/284@5@p.jpg"
+
+[wallpaper.monitors.HDMI-A-3]
+path = "~/Pictures/Landscapes/7304589.jpg"
+
+[widget.clipboard]
+enabled = false
+
+[widget.clock]
+capsule = true
+capsule_border = "secondary"
+capsule_opacity = 0.0
+capsule_padding = 8
+format = "{:%H:%M:%S · %b %d}"
+
+[widget.control-center]
+enabled = false
+
+[widget.media]
+enabled = false
+
+[widget.session]
+capsule = true
+capsule_opacity = 0.5
+capsule_padding = 8
+
+[widget.summary]
+disk_display_mode = "used"
+highlight_values = false
+ram_display_mode = "used"
+show_download = false
+show_gpu_vram = "off"
+show_upload = false
+type = "tmelik/system-monitor:summary"
+
+[widget.summary_2]
+capsule = true
+capsule_border = "secondary"
+capsule_opacity = 0.0
+capsule_padding = 8
+disk_display_mode = "used"
+ram_display_mode = "used"
+show_cpu_temperature = false
+show_cpu_usage = false
+show_disk = false
+show_gpu_temperature = "off"
+show_gpu_usage = "off"
+show_gpu_vram = "off"
+show_ram = false
+show_swap = false
+type = "tmelik/system-monitor:summary"
+
+[widget.summary_3]
+capsule = true
+capsule_border = "secondary"
+capsule_opacity = 0.0
+capsule_padding = 8
+disk_display_mode = "used"
+ram_display_mode = "used"
+show_download = false
+show_gpu_vram = "off"
+show_upload = false
+type = "tmelik/system-monitor:summary"
+
+[widget.taskbar]
+capsule = true
+capsule_border = "secondary"
+capsule_opacity = 0.0
+capsule_padding = 8
+inactive_opacity = 0.25
+show_active_indicator = false
+
+[widget.tray]
+capsule = true
+capsule_border = "secondary"
+capsule_opacity = 0.0
+capsule_padding = 8
+
+[widget.workspaces]
+capsule = true
+capsule_border = "secondary"
+capsule_opacity = 0.0
+capsule_padding = 8
+
+[widget.monitor]
+type = "muhammadessam/umbriel-monitor-control:monitor"

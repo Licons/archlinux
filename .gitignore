@@ -1,0 +1,17 @@
+*.jar
+*.exe
+*.msi
+*.deb
+*.zip
+*.tgz
+*.log
+*.log.*
+*.sig
+
+__pycache__/
+*.bak
+
+pkg/
+src/
+
+**/openapitools.json
