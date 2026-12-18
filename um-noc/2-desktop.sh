@@ -32,7 +32,7 @@ echo "==> [DESKTOP] Applications and filesystem integration"
   file-roller viewnior \
   gnome-calculator gnome-characters \
   gvfs gvfs-mtp gvfs-gphoto2 tumbler udiskie udisks2 \
-  wl-clipboard cliphist grim slurp satty
+  wl-clipboard cliphist grim slurp
 
 echo "==> [DESKTOP] wayscriber (AUR, vẽ lên màn hình - Mod+Shift+D)"
 if ! pacman -Q wayscriber-bin >/dev/null 2>&1; then

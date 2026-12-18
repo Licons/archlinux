@@ -85,3 +85,8 @@ shortcut = "p"
 
 [shell.panel]
 border_color = "primary"
+
+# Copy chỉ vào clipboard; nút Save mới ghi file
+[shell.screenshot]
+save_to_file = false
+directory = "~/Pictures/Screenshots"

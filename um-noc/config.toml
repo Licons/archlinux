@@ -213,10 +213,9 @@ action = "overview-open"
 "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
 
 # --- Chụp màn hình (grim + slurp) ---
-"Print" = { action = 'spawn mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" ~/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png', repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
 "Ctrl+Print" = { action = "spawn mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png", repeat = false }
 "Alt+Print" = { action = 'spawn mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | wl-copy', repeat = false }
-"Shift+Print" = { action = 'spawn mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | satty --filename - --output-filename ~/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png --copy-command wl-copy', repeat = false }
 # --- Vẽ lên màn hình (wayscriber): bấm lại để tắt ---
 "Mod+Shift+D" = { action = "spawn pkill -x wayscriber || wayscriber --active", repeat = false }
 
