@@ -195,7 +195,7 @@ config_gpu_tpm_reboot() {
           ;;
       i|intel)
           # Compositor Wayland: xf86-video-* là driver X11, không dùng tới.
-          sudo pacman -S --noconfirm --needed mesa vulkan-intel
+          sudo pacman -S --noconfirm --needed mesa vulkan-intel libva-intel-driver intel-media-driver
           ;;
       a|amd)
           sudo pacman -S --noconfirm --needed mesa vulkan-radeon
