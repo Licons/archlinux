@@ -121,7 +121,8 @@ echo "    cryptsetup sẽ hỏi passphrase LUKS 2 lần (nhập + xác nhận)."
 #    (Gõ 'yes' thường ở prompt đó chính là nguyên nhân lỗi 'Operation aborted.')
 # --verify-passphrase: vẫn bắt nhập passphrase 2 lần để tránh gõ sai.
 cryptsetup luksFormat -q --verify-passphrase --type luks2 "$ROOT_PART"
-cryptsetup open "$ROOT_PART" cryptroot
+# Cho TRIM đi qua LUKS để fstrim.timer dọn được / (lưu vào header LUKS2).
+cryptsetup open --allow-discards --persistent "$ROOT_PART" cryptroot
 mkfs.ext4 /dev/mapper/cryptroot
 
 # Mount
