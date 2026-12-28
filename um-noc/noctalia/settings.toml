@@ -174,7 +174,7 @@ show_login_button = true
 show_media = true
 show_media_controls = true
 show_password_reveal = true
-show_session_buttons = true
+show_session_buttons = false
 show_unlock_hint = true
 show_weather = true
 
@@ -203,7 +203,7 @@ show_login_button = true
 show_media = true
 show_media_controls = true
 show_password_reveal = true
-show_session_buttons = true
+show_session_buttons = false
 show_unlock_hint = true
 show_weather = true
 
