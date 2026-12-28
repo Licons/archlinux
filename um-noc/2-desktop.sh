@@ -34,14 +34,6 @@ echo "==> [DESKTOP] Applications and filesystem integration"
   gvfs gvfs-mtp gvfs-gphoto2 tumbler udiskie udisks2 \
   wl-clipboard cliphist grim slurp
 
-echo "==> [DESKTOP] wayscriber (AUR, vẽ lên màn hình - Mod+Shift+D)"
-if ! pacman -Q wayscriber-bin >/dev/null 2>&1; then
-    "${PACMAN[@]}" base-devel git
-    rm -rf /tmp/wayscriber-bin
-    git clone --depth 1 https://aur.archlinux.org/wayscriber-bin.git /tmp/wayscriber-bin
-    (cd /tmp/wayscriber-bin && makepkg -si --noconfirm)
-fi
-
 echo "==> [DESKTOP] Enabling greetd"
 sudo systemctl enable greetd.service
 

@@ -216,8 +216,6 @@ action = "overview-open"
 "Print" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
 "Ctrl+Print" = { action = "spawn mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png", repeat = false }
 "Alt+Print" = { action = 'spawn mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | wl-copy', repeat = false }
-# --- Vẽ lên màn hình (wayscriber): bấm lại để tắt ---
-"Mod+Shift+D" = { action = "spawn pkill -x wayscriber || wayscriber --active", repeat = false }
 
 # ==============================================================================
 # Window rules
