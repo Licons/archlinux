@@ -15,7 +15,7 @@ show_cheatsheet = false
 # ==============================================================================
 [output.DP-1]
 mode = "1920x1080@60"
-position = [0, 0]
+position = [3840, 0]
 scale = 1
 
 [output.HDMI-A-3]
@@ -282,3 +282,10 @@ outer = "#212329ff"
 
 [output.HDMI-A-1]
 mode = "1920x1080@99.65"
+
+[input.cursor]
+size = 24
+theme = "Layan-white-cursors"
+
+[effects]
+cursor = ""
